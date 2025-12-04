@@ -1,0 +1,23 @@
+{% set setting = setting if setting is defined else None %}
+{% extends 'admin/layout.html' %}
+{% block content %}
+<form class="layui-form" method="post" style="max-width:480px;">
+  <div class="layui-form-item">
+    <label class="layui-form-label">应用名称</label>
+    <div class="layui-input-block">
+      <input type="text" name="app_name" value="{{ setting.app_name if setting else '' }}" class="layui-input">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">LOGO路径</label>
+    <div class="layui-input-block">
+      <input type="text" name="logo_path" value="{{ setting.logo_path if setting else '' }}" class="layui-input">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <div class="layui-input-block">
+      <button class="layui-btn" lay-submit>保存</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

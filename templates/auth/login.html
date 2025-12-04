@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ setting.app_name if setting else '登录' }}</title>
+<link href="//unpkg.com/layui@2.13.2/dist/css/layui.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='layui-v2.13.2/layui/css/layui.css') }}">
+<style>
+body{min-height:100vh;background:#0a1222;color:#cdd7e1}
+.bg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 600px at 20% 30%,rgba(28,86,205,.35),transparent 60%),radial-gradient(600px 600px at 70% 60%,rgba(0,200,255,.25),transparent 60%)}
+.wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.top{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
+.badge{width:56px;height:56px;border-radius:16px;background:linear-gradient(180deg,#4db1ff,#2b7cff);display:flex;align-items:center;justify-content:center;color:#fff}
+.title{margin-top:16px;font-size:32px;font-weight:700;color:#ffffff}
+.subtitle{margin-top:8px;color:#8aa0bf}
+.card{width:520px;background:rgba(17,25,40,.8);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+.card-head{background:linear-gradient(180deg,rgba(60,100,180,.45),rgba(17,25,40,.8));padding:18px;color:#cdd7e1;border-bottom:1px solid rgba(255,255,255,.06)}
+.card-body{padding:24px}
+.label-row{display:flex;align-items:center;justify-content:space-between;margin:6px 0 6px}
+.label-row .label{color:#cdd7e1}
+.label-row .link{color:#80aaff}
+.section-title{font-weight:600;margin-bottom:4px}
+.section-sub{font-size:12px;color:#8aa0bf;margin-bottom:12px}
+.pf{position:relative}
+.pf .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8aa0bf}
+.pf .layui-input{padding-left:40px;height:44px;background:#1a2233;border:1px solid #25324a;color:#e6edf5}
+.pf .layui-input::placeholder{color:#8aa0bf}
+.right-tools{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#8aa0bf}
+.ops{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+.ops a{color:#80aaff}
+.btn-primary{height:44px;background:linear-gradient(180deg,#4db1ff,#2b7cff);border:none}
+.divider{display:flex;align-items:center;gap:12px;margin:12px 0;color:#8aa0bf}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#233046}
+.alt{display:flex;gap:16px;justify-content:center;margin-top:8px}
+.alt .square{width:48px;height:40px;border-radius:8px;background:#1a2233;border:1px solid #25324a;display:flex;align-items:center;justify-content:center;color:#8aa0bf}
+.footer{margin-top:18px;text-align:center;color:#7f93ad}
+.footer a{color:#80aaff}
+@media(max-width:560px){.card{width:100%}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="badge"><i class="layui-icon layui-icon-auz"></i></div>
+    <div class="title">{{ setting.app_name if setting else '数据要素管理平台' }}</div>
+    <div class="subtitle">政务数据资源整合与舆情分析系统</div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <div class="section-title">用户登录</div>
+      <div class="section-sub">请输入帐号信息</div>
+    </div>
+    <div class="card-body">
+      {% if error %}<div class="layui-text" style="color:#e74c3c;margin-bottom:10px;">{{ error }}</div>{% endif %}
+      <form class="layui-form" method="post">
+        <div class="label-row"><div class="label">用户名</div></div>
+        <div class="layui-form-item pf">
+          <i class="layui-icon layui-icon-username icon"></i>
+          <input type="text" name="username" required lay-verify="required" placeholder="请输入用户名" autocomplete="off" class="layui-input">
+        </div>
+        <div class="label-row"><div class="label">密码</div><a class="link" href="#">忘记密码?</a></div>
+        <div class="layui-form-item pf">
+          <i class="layui-icon layui-icon-password icon"></i>
+          <input id="pwd" type="password" name="password" required lay-verify="required" placeholder="请输入密码" autocomplete="off" class="layui-input">
+          <span class="right-tools"><i id="togglePwd" class="layui-icon layui-icon-eye"></i></span>
+        </div>
+        <div class="ops"><input type="checkbox" name="remember" title="记住我" lay-skin="primary"></div>
+        <button class="layui-btn layui-btn-fluid btn-primary" lay-submit>登录</button>
+        <div class="divider">其他登录方式</div>
+        <div class="alt">
+          <div class="square"><i class="layui-icon layui-icon-template-1"></i></div>
+          <div class="square"><i class="layui-icon layui-icon-dialog"></i></div>
+          <div class="square"><i class="layui-icon layui-icon-search"></i></div>
+        </div>
+      </form>
+      <div class="footer">
+        还没有账号？<a href="#">联系管理员</a><br>© {{ setting.app_name if setting else '数据要素管理平台' }} 版权所有
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='layui-v2.13.2/layui/layui.js') }}"></script>
+<script>if(!window.layui){var s=document.createElement('script');s.src='//unpkg.com/layui@2.13.2/dist/layui.js';document.head.appendChild(s);}</script>
+<script>
+document.addEventListener('click',function(e){
+  if(e.target && e.target.id==='togglePwd'){
+    var p=document.getElementById('pwd');
+    p.type=p.type==='password'?'text':'password';
+    e.target.className='layui-icon '+(p.type==='password'?'layui-icon-eye':'layui-icon-eye-close');
+  }
+});
+</script>
+</body>
+</html>
